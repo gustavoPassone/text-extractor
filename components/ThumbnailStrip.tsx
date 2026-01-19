@@ -9,7 +9,7 @@ interface ThumbnailStripProps {
 
 const ThumbnailStrip: React.FC<ThumbnailStripProps> = ({ files, activeFileId, onSelect }) => {
   return (
-    <div className="w-full h-32 px-6 py-4 overflow-x-auto scrollbar-hide">
+    <div className="w-full h-32 px-6 py-4 overflow-x-auto custom-scrollbar">
       <div className="flex gap-4 h-full items-center min-w-min">
         {files.map((file) => (
           <button

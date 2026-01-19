@@ -103,18 +103,18 @@ const Workspace: React.FC<WorkspaceProps> = ({ files, setFiles, onFinalize, retr
   if (!activeFile) return null;
 
   return (
-    <div className="flex flex-col h-screen bg-slate-50 overflow-hidden">
+    <div className="flex flex-col h-screen bg-slate-100 overflow-hidden font-sans">
       {/* Top Bar */}
-      <header className="h-16 bg-white/80 backdrop-blur-md border-b border-slate-200/60 flex items-center justify-between px-8 shadow-sm z-20 shrink-0">
+      <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 shadow-sm z-20 shrink-0">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold shadow-lg shadow-indigo-200">
-            AI
+            T
           </div>
-          <h1 className="font-bold text-slate-800 text-lg tracking-tight">Editor de Texto</h1>
+          <h1 className="font-bold text-slate-800 text-lg tracking-tight">Editor</h1>
         </div>
         <button 
           onClick={onFinalize}
-          className="flex items-center gap-2 px-5 py-2 bg-red-50 text-red-600 border border-red-100 rounded-xl text-sm font-semibold hover:bg-red-100 hover:text-red-700 transition-all active:scale-95"
+          className="flex items-center gap-2 px-5 py-2 bg-white text-red-600 border border-red-200 rounded-xl text-sm font-semibold hover:bg-red-50 hover:border-red-300 transition-all active:scale-95"
         >
           <TrashIcon className="w-4 h-4" /> Finalizar e Limpar
         </button>
@@ -123,11 +123,11 @@ const Workspace: React.FC<WorkspaceProps> = ({ files, setFiles, onFinalize, retr
       {/* Main Content Area */}
       <div className="flex-1 flex overflow-hidden">
         
-        {/* Left: Preview */}
-        <div className="flex-1 bg-zinc-900 p-8 flex items-center justify-center relative overflow-hidden group">
-            {/* Background pattern for style */}
-            <div className="absolute inset-0 opacity-10 pointer-events-none" 
-                style={{ backgroundImage: 'radial-gradient(#6366f1 1px, transparent 1px)', backgroundSize: '24px 24px' }}>
+        {/* Left: Preview (Darker contrast for viewing source) */}
+        <div className="flex-1 bg-zinc-900 p-8 flex items-center justify-center relative overflow-hidden group custom-scrollbar">
+            {/* Background pattern */}
+            <div className="absolute inset-0 opacity-20 pointer-events-none" 
+                style={{ backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)', backgroundSize: '24px 24px' }}>
             </div>
 
            <div className="w-full h-full flex items-center justify-center relative z-10">
@@ -135,7 +135,7 @@ const Workspace: React.FC<WorkspaceProps> = ({ files, setFiles, onFinalize, retr
                <object 
                   data={activeFile.previewUrl} 
                   type="application/pdf"
-                  className="w-full h-full bg-white shadow-2xl rounded-xl"
+                  className="w-full h-full bg-white shadow-2xl rounded-sm"
                >
                  <div className="w-full h-full flex flex-col items-center justify-center text-white p-4 text-center">
                     <p className="mb-2 text-zinc-400">Não foi possível exibir a prévia do PDF.</p>
@@ -147,54 +147,60 @@ const Workspace: React.FC<WorkspaceProps> = ({ files, setFiles, onFinalize, retr
              ) : (
                <img 
                 src={activeFile.previewUrl} 
-                className="max-w-full max-h-full object-contain shadow-2xl rounded-lg ring-1 ring-white/10"
+                className="max-w-full max-h-full object-contain shadow-2xl rounded-sm ring-1 ring-white/10"
                 alt="Active file" 
                />
              )}
            </div>
         </div>
 
-        {/* Center: Editor */}
-        <div className="flex-[1.2] bg-white border-l border-slate-200 flex flex-col relative shadow-xl z-10">
-           {activeFile.status === LoadingStatus.LOADING ? (
-             <div className="absolute inset-0 z-20 bg-white/95 backdrop-blur-sm flex flex-col items-center justify-center">
-                <div className="relative w-16 h-16 mb-6">
-                    <div className="absolute inset-0 border-4 border-slate-100 rounded-full"></div>
-                    <div className="absolute inset-0 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
-                </div>
-                <p className="text-slate-600 font-medium animate-pulse">Extraindo texto inteligente...</p>
-             </div>
-           ) : activeFile.status === LoadingStatus.ERROR ? (
-             <div className="absolute inset-0 z-20 bg-white flex flex-col items-center justify-center text-center p-8">
-                <div className="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center mb-6 ring-4 ring-red-50/50">
-                  <span className="text-3xl text-red-500">⚠️</span>
-                </div>
-                <h3 className="text-2xl font-bold text-slate-800 mb-2">Falha na Extração</h3>
-                <p className="text-slate-500 mb-8 max-w-md mx-auto leading-relaxed">{activeFile.errorMessage || "Não foi possível ler o texto deste arquivo."}</p>
-                <button 
-                  onClick={() => retryFile(activeFile.id)}
-                  className="flex items-center gap-2 px-8 py-3 bg-indigo-600 text-white rounded-xl font-semibold hover:bg-indigo-700 shadow-lg shadow-indigo-200 transition-all active:scale-95"
-                >
-                  <RefreshIcon className="w-5 h-5" /> Tentar Novamente
-                </button>
-             </div>
-           ) : null}
+        {/* Center: Editor (Paper-like look) */}
+        <div className="flex-[1.2] bg-slate-100 flex flex-col relative z-10 px-8 py-8 overflow-hidden">
+           
+           {/* Paper Container */}
+           <div className="flex-1 bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden relative flex flex-col mx-auto max-w-4xl w-full">
+               
+               {/* Loading / Error States */}
+               {activeFile.status === LoadingStatus.LOADING ? (
+                 <div className="absolute inset-0 z-20 bg-white/95 backdrop-blur-sm flex flex-col items-center justify-center">
+                    <div className="relative w-16 h-16 mb-6">
+                        <div className="absolute inset-0 border-4 border-slate-100 rounded-full"></div>
+                        <div className="absolute inset-0 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+                    </div>
+                    <p className="text-slate-600 font-medium animate-pulse">Lendo texto do arquivo...</p>
+                 </div>
+               ) : activeFile.status === LoadingStatus.ERROR ? (
+                 <div className="absolute inset-0 z-20 bg-white flex flex-col items-center justify-center text-center p-8">
+                    <div className="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mb-6 ring-4 ring-red-50/50">
+                      <span className="text-2xl text-red-500">⚠️</span>
+                    </div>
+                    <h3 className="text-xl font-bold text-slate-800 mb-2">Erro na Leitura</h3>
+                    <p className="text-slate-500 mb-6 max-w-sm mx-auto">{activeFile.errorMessage || "Não foi possível ler o texto."}</p>
+                    <button 
+                      onClick={() => retryFile(activeFile.id)}
+                      className="px-6 py-2 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition"
+                    >
+                      Tentar Novamente
+                    </button>
+                 </div>
+               ) : null}
 
-           <div className="flex-1 relative overflow-hidden">
-                <textarea
+               {/* Text Area */}
+               <textarea
                     ref={textareaRef}
-                    className="w-full h-full p-10 resize-none focus:outline-none text-slate-800 font-mono text-base leading-loose selection:bg-indigo-100 selection:text-indigo-900"
+                    className="w-full h-full p-12 resize-none focus:outline-none text-slate-800 font-sans text-base leading-7 custom-scrollbar whitespace-pre-wrap"
                     value={activeFile.text}
                     onChange={handleTextChange}
                     onSelect={handleSelect}
                     placeholder="O texto extraído aparecerá aqui..."
                     spellCheck={false}
-                />
+                    style={{ backgroundColor: 'white' }}
+               />
            </div>
         </div>
 
         {/* Right: Toolbar */}
-        <div className="w-80 flex-shrink-0 z-20 bg-white border-l border-slate-100">
+        <div className="w-80 flex-shrink-0 z-20 bg-white border-l border-slate-200 shadow-sm">
            <TextTools 
              onTransform={applyTransform} 
              onCopy={copyToClipboard}
@@ -205,7 +211,7 @@ const Workspace: React.FC<WorkspaceProps> = ({ files, setFiles, onFinalize, retr
       </div>
 
       {/* Bottom: Thumbnails */}
-      <div className="shrink-0 bg-white border-t border-slate-200 z-30 relative">
+      <div className="shrink-0 bg-white border-t border-slate-200 z-30 relative shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
         <ThumbnailStrip 
             files={files} 
             activeFileId={activeFileId} 

@@ -11,8 +11,8 @@ interface TextToolsProps {
 
 const TextTools: React.FC<TextToolsProps> = ({ onTransform, onCopy, copied, hasSelection }) => {
   return (
-    <div className="w-full h-full flex flex-col bg-slate-50/50">
-      <div className="p-6 pb-2">
+    <div className="w-full h-full flex flex-col bg-slate-50/30">
+      <div className="p-6 pb-4">
         <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2 mb-2">
           <div className="p-1.5 bg-indigo-100 rounded-md">
              <TypeIcon className="w-4 h-4 text-indigo-600" />
@@ -24,32 +24,32 @@ const TextTools: React.FC<TextToolsProps> = ({ onTransform, onCopy, copied, hasS
         </p>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-6 py-4 space-y-6">
+      <div className="flex-1 overflow-y-auto px-6 py-2 space-y-6 custom-scrollbar">
         <div className="space-y-3">
-          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-1">Maiúsculas/Minúsculas</label>
+          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-1">Estilo</label>
           <div className="space-y-2">
-            <button onClick={() => onTransform('uppercase')} className="w-full text-left px-4 py-3 text-sm bg-white hover:bg-white hover:shadow-md hover:border-indigo-200 text-slate-600 hover:text-indigo-600 font-medium rounded-xl border border-slate-200 transition-all duration-200">
+            <button onClick={() => onTransform('uppercase')} className="w-full text-left px-4 py-3 text-sm bg-white hover:border-indigo-300 text-slate-600 hover:text-indigo-600 font-medium rounded-xl border border-slate-200 transition-all duration-200 shadow-sm">
               MAIÚSCULAS
             </button>
-            <button onClick={() => onTransform('lowercase')} className="w-full text-left px-4 py-3 text-sm bg-white hover:bg-white hover:shadow-md hover:border-indigo-200 text-slate-600 hover:text-indigo-600 font-medium rounded-xl border border-slate-200 transition-all duration-200">
+            <button onClick={() => onTransform('lowercase')} className="w-full text-left px-4 py-3 text-sm bg-white hover:border-indigo-300 text-slate-600 hover:text-indigo-600 font-medium rounded-xl border border-slate-200 transition-all duration-200 shadow-sm">
               minúsculas
             </button>
-            <button onClick={() => onTransform('capitalize')} className="w-full text-left px-4 py-3 text-sm bg-white hover:bg-white hover:shadow-md hover:border-indigo-200 text-slate-600 hover:text-indigo-600 font-medium rounded-xl border border-slate-200 transition-all duration-200">
+            <button onClick={() => onTransform('capitalize')} className="w-full text-left px-4 py-3 text-sm bg-white hover:border-indigo-300 text-slate-600 hover:text-indigo-600 font-medium rounded-xl border border-slate-200 transition-all duration-200 shadow-sm">
               Primeira Letra Maiúscula
             </button>
-            <button onClick={() => onTransform('sentenceCase')} className="w-full text-left px-4 py-3 text-sm bg-white hover:bg-white hover:shadow-md hover:border-indigo-200 text-slate-600 hover:text-indigo-600 font-medium rounded-xl border border-slate-200 transition-all duration-200">
+            <button onClick={() => onTransform('sentenceCase')} className="w-full text-left px-4 py-3 text-sm bg-white hover:border-indigo-300 text-slate-600 hover:text-indigo-600 font-medium rounded-xl border border-slate-200 transition-all duration-200 shadow-sm">
               Formato de frase
             </button>
           </div>
         </div>
 
         <div className="space-y-3 pt-2">
-          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-1">Formatação</label>
+          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-1">Limpeza</label>
           <div className="space-y-2">
-            <button onClick={() => onTransform('removeLineBreaks')} className="w-full text-left px-4 py-3 text-sm bg-white hover:bg-white hover:shadow-md hover:border-indigo-200 text-slate-600 hover:text-indigo-600 font-medium rounded-xl border border-slate-200 transition-all duration-200">
+            <button onClick={() => onTransform('removeLineBreaks')} className="w-full text-left px-4 py-3 text-sm bg-white hover:border-indigo-300 text-slate-600 hover:text-indigo-600 font-medium rounded-xl border border-slate-200 transition-all duration-200 shadow-sm">
               Remover Quebras de Linha
             </button>
-            <button onClick={() => onTransform('removeExtraSpaces')} className="w-full text-left px-4 py-3 text-sm bg-white hover:bg-white hover:shadow-md hover:border-indigo-200 text-slate-600 hover:text-indigo-600 font-medium rounded-xl border border-slate-200 transition-all duration-200">
+            <button onClick={() => onTransform('removeExtraSpaces')} className="w-full text-left px-4 py-3 text-sm bg-white hover:border-indigo-300 text-slate-600 hover:text-indigo-600 font-medium rounded-xl border border-slate-200 transition-all duration-200 shadow-sm">
               Limpar Espaços Extras
             </button>
           </div>
@@ -60,10 +60,10 @@ const TextTools: React.FC<TextToolsProps> = ({ onTransform, onCopy, copied, hasS
          <button 
           onClick={onCopy}
           className={`
-            w-full flex items-center justify-center gap-2 px-6 py-4 rounded-xl font-bold transition-all duration-300 shadow-lg active:scale-95
+            w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold transition-all duration-300 shadow-lg active:scale-95
             ${copied 
-                ? 'bg-green-500 text-white shadow-green-200' 
-                : 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-indigo-200'
+                ? 'bg-green-500 text-white shadow-green-200 ring-2 ring-green-100' 
+                : 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-indigo-200 ring-2 ring-indigo-100'
             }
           `}
         >
