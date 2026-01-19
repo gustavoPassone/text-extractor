@@ -1,7 +1,8 @@
-import Tesseract from 'tesseract.js';
+import { createWorker } from 'tesseract.js';
 import * as pdfjsLib from 'pdfjs-dist';
 
 // Configure PDF.js worker
+// Must match the version in importmap exactly
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://esm.sh/pdfjs-dist@4.0.379/build/pdf.worker.min.mjs';
 
 export const extractText = async (file: File, base64Data: string): Promise<string> => {
@@ -11,20 +12,20 @@ export const extractText = async (file: File, base64Data: string): Promise<strin
     if (mimeType === 'application/pdf') {
       return await extractTextFromPdf(base64Data);
     } else if (mimeType.startsWith('image/')) {
-      return await extractTextFromImage(base64Data);
+      return await extractTextFromImage(base64Data, mimeType);
     }
     return "Formato de arquivo não suportado.";
   } catch (error) {
     console.error("Erro na extração:", error);
-    throw new Error("Falha ao processar o arquivo.");
+    throw new Error("Falha ao processar o arquivo. Verifique se o arquivo é válido.");
   }
 };
 
-const extractTextFromImage = async (base64Data: string): Promise<string> => {
-  const image = `data:image/png;base64,${base64Data}`; // Prefix might need adjustment based on input, but usually handled by fileToBase64 in utils
+const extractTextFromImage = async (base64Data: string, mimeType: string): Promise<string> => {
+  const image = `data:${mimeType};base64,${base64Data}`; 
   
-  // Create a worker for Portuguese and English
-  const worker = await Tesseract.createWorker(['por', 'eng']);
+  // Initialize worker for Portuguese and English
+  const worker = await createWorker('por+eng');
   
   const ret = await worker.recognize(image);
   await worker.terminate();
@@ -51,17 +52,16 @@ const extractTextFromPdf = async (base64Data: string): Promise<string> => {
     const page = await pdf.getPage(i);
     const textContent = await page.getTextContent();
     
-    // Simple layout preservation: Join items with space, check for newlines
-    // This is a basic extraction. For complex layouts, it extracts line by line.
+    // Simple layout preservation
     let lastY = -1;
     let pageText = '';
     
     for (const item of textContent.items) {
       if ('str' in item) {
-        // Basic logic: if Y position changes significantly, add newline
         const transform = item.transform;
         const y = transform[5]; // Y coordinate in PDF matrix
         
+        // Add new line if Y position changes significantly
         if (lastY !== -1 && Math.abs(y - lastY) > 5) {
              pageText += '\n';
         } else if (pageText.length > 0 && !pageText.endsWith('\n')) {

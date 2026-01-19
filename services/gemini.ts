@@ -1,3 +1,8 @@
+// This file is currently unused as we switched to local OCR.
+// Keeping it commented out to prevent "process is not defined" errors in browser environments
+// if it gets imported by mistake.
+
+/*
 import { GoogleGenAI } from "@google/genai";
 
 const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
@@ -27,3 +32,5 @@ export const extractTextFromImage = async (base64Data: string, mimeType: string)
     throw new Error("Failed to extract text using AI.");
   }
 };
+*/
+export {}; // Make it a module
