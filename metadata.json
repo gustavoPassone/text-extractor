@@ -1,0 +1,5 @@
+{
+  "name": "TextExtractor AI",
+  "description": "Extract text from images and PDFs using Gemini AI, with powerful text formatting tools.",
+  "requestFramePermissions": []
+}
