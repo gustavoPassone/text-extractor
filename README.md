@@ -1,20 +1,57 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Extrator de Texto OCR
 
-# Run and deploy your AI Studio app
+Aplicação web para extrair texto de imagens e arquivos PDF diretamente no navegador, com ferramentas integradas de formatação e limpeza de texto.
 
-This contains everything you need to run your app locally.
+## Funcionalidades
 
-View your app in AI Studio: https://ai.studio/apps/drive/1PcQsZLs9onoE1E1pkMWLLckQOIvoIDJX
+- **Extração de texto em imagens (OCR):** reconhecimento de texto em português e inglês utilizando [Tesseract.js](https://tesseract.projectnaptha.com/).
+- **Extração de texto em PDFs:** leitura e extração de texto página a página com preservação básica de layout via [PDF.js](https://mozilla.github.io/pdf.js/).
+- **Processamento no navegador:** todo o processamento é feito localmente no cliente, sem necessidade de servidor ou envio de arquivos para APIs externas.
+- **Múltiplos arquivos:** suporte ao envio em lote com barra de miniaturas para alternar entre os documentos no workspace.
+- **Ferramentas de edição rápida:** aplique transformações no texto completo ou apenas no trecho selecionado:
+  - `MAIÚSCULAS`, `minúsculas`, `Primeira Letra Maiúscula` e `Formato de frase`
+  - Remoção de quebras de linha e limpeza de espaços extras
+  - Cópia rápida para a área de transferência
 
-## Run Locally
+## Tecnologias
 
-**Prerequisites:**  Node.js
+- **React 19** + **TypeScript**
+- **Vite**
+- **Tesseract.js** (`5.1.0`)
+- **PDF.js** (`4.0.379`)
 
+## Como executar localmente
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+**Pré-requisitos:** Node.js instalado.
+
+1. Instale as dependências:
+   ```bash
+   npm install
+   ```
+
+2. Inicie o servidor de desenvolvimento:
+   ```bash
+   npm run dev
+   ```
+
+3. Para gerar a versão de produção:
+   ```bash
+   npm run build
+   ```
+
+## Estrutura do projeto
+
+```text
+├── components/
+│   ├── FileUpload.tsx       # Área de upload de imagens e PDFs
+│   ├── Workspace.tsx        # Editor e visualização dos arquivos carregados
+│   ├── TextTools.tsx        # Ferramentas de formatação e limpeza de texto
+│   ├── ThumbnailStrip.tsx   # Navegação entre múltiplos arquivos
+│   └── Icons.tsx            # Ícones SVG da interface
+├── services/
+│   └── ocr.ts               # Lógica de extração via Tesseract.js e PDF.js
+├── utils/
+│   └── fileUtils.ts         # Utilitários de conversão e geração de IDs
+├── App.tsx                  # Componente principal e controle de estado
+└── types.ts                 # Definições de tipos TypeScript
+```
